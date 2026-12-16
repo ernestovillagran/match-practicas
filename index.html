@@ -23,9 +23,9 @@ svg {display:block;flex:none}
 .icon {width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap {width:min(1160px,calc(100% - 28px));margin:auto}
 header {background:linear-gradient(112deg,#0f223c 35%,#143550 85%,#103248);color:white}
-.hero,.brand,.inline,.heading,.row,.tag,.action,.text-btn,.seats,.meta,.notice,.times-label {display:flex;align-items:center}
-.hero,.row,.times-label {justify-content:space-between}
-.hero {padding:24px 0}
+.brand,.inline,.heading,.row,.tag,.action,.text-btn,.seats,.meta,.notice,.times-label {display:flex;align-items:center}
+.row,.times-label {justify-content:space-between}
+.hero {padding:21px 0}
 .brand {gap:9px;flex-wrap:wrap}
 .logo {width:33px;height:33px}
 h1 {font-size:clamp(1.33rem,6.1vw,2.25rem);letter-spacing:-.045em;line-height:1.2;font-weight:720}
@@ -33,7 +33,7 @@ h1 {font-size:clamp(1.33rem,6.1vw,2.25rem);letter-spacing:-.045em;line-height:1.
 .demo:before,.tag:before {content:"";width:7px;height:7px;background:currentColor;border-radius:100%}
 .demo:before {background:#60e3bd}
 .subtitle {margin-top:9px;color:#dce6f2;font-size:.95rem}
-.art {display:none}
+.demo {margin-left:auto}
 .band {background:#e5f1fc;border-bottom:1px solid #cfdfef;color:#25496d}
 .notice {font-size:.86rem;gap:10px;padding:13px 0;align-items:flex-start}
 .notice .icon {font-size:1rem;color:#2464a7;margin-top:1px}
@@ -95,14 +95,16 @@ fieldset {margin-top:22px}
 h3 {font-size:1.04rem;letter-spacing:-.015em;margin:10px 0 6px;line-height:1.32}
 .meta {color:var(--muted);font-size:.865rem;gap:6px 12px;flex-wrap:wrap}
 .inline {gap:6px}
-.seats {gap:7px;margin-top:14px}
+.seats {gap:7px;margin-top:14px;flex-wrap:wrap}
+.seats .copy {color:var(--teal);margin-left:auto;padding:3px 4px;min-height:36px;border-radius:7px}
+.seats .copy:hover {background:#ecf8f5}
 .seat {border-radius:50%;width:36px;height:36px;font-size:.76rem;font-weight:700;display:grid;place-items:center}
 .empty {color:#74869a;border:dashed 1.5px #b6c4d2;background:#f8fafc}
 #results {border-color:#aadbcf;scroll-margin:20px}
 #results h2 {margin-bottom:10px}
 #results p,#board>p {font-size:.94rem;color:var(--muted)}
 #results .list:not(:empty) {margin-top:16px}
-#results textarea {display:block;margin-top:12px;width:100%;font-size:.95rem}
+.manual-copy {display:block;margin-top:10px;width:100%;font-size:.95rem}
 footer.wrap {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted);padding:24px 0 30px}
 footer .text-btn {text-decoration:underline;text-underline-offset:3px}
 @media (hover:hover) {
@@ -122,13 +124,10 @@ footer .text-btn {text-decoration:underline;text-underline-offset:3px}
   .logo {width:46px;height:46px}
   .subtitle {font-size:1.04rem}
   .demo {font-size:.79rem;padding:5px 11px}
-  .hero {padding:32px 0}
+  .hero {padding:25px 0 27px}
+  .subtitle {margin:5px 0 0 60px}
   main.wrap {margin-top:26px}
   .notice {font-size:.91rem}
-}
-@media(min-width:820px) {
-  .art {display:block;width:32%;max-width:330px;height:140px}
-  .hero {padding:5px 0}
 }
 @media(min-width:960px) {
   main.wrap {grid-template-columns:minmax(0,1.54fr) minmax(0,1fr);gap:24px}
@@ -157,58 +156,16 @@ footer .text-btn {text-decoration:underline;text-underline-offset:3px}
 </svg>
 <header>
   <div class="wrap hero">
-    <div>
-      <div class="brand">
-        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#5de0c3" d="M2 14A11 11 0 0 1 13 3h10a11 11 0 0 1 11 11v6a11 11 0 0 1-11 11H13L3 38l2-11a11 11 0 0 1-3-7Z"/>
-          <path fill="#fff" stroke="#102640" stroke-width="2.8" d="M16 25a10 10 0 0 1 10-10h10a10 10 0 0 1 10 10v5a10 10 0 0 1-3 7l2 9-10-6h-9a10 10 0 0 1-10-10Z"/>
-          <path d="m25 27 4 4 8-8" fill="none" stroke="#007669" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-        </svg>
-        <h1>Match Prácticas</h1>
-        <span class="demo inline">Demo local</span>
-      </div>
-      <p class="subtitle">Aprende practicando. Encuentra con quién entrenar.</p>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#5de0c3" d="M2 14A11 11 0 0 1 13 3h10a11 11 0 0 1 11 11v6a11 11 0 0 1-11 11H13L3 38l2-11a11 11 0 0 1-3-7Z"/>
+        <path fill="#fff" stroke="#102640" stroke-width="2.8" d="M16 25a10 10 0 0 1 10-10h10a10 10 0 0 1 10 10v5a10 10 0 0 1-3 7l2 9-10-6h-9a10 10 0 0 1-10-10Z"/>
+        <path d="m25 27 4 4 8-8" fill="none" stroke="#007669" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      </svg>
+      <h1>Match Prácticas</h1>
+      <span class="demo inline">Demo local</span>
     </div>
-    <svg class="art" viewBox="0 0 330 140" aria-hidden="true">
-      <defs>
-        <clipPath id="window"><rect width="99" height="87" rx="18"/></clipPath>
-        <path id="star" d="M0-8Q1-1 8 0 1 1 0 8-1 1-8 0-1-1 0-8"/>
-      </defs>
-      <path d="M4 96C33 140 43 26 132 34S157 130 248 113Q323 100 314 38" stroke="#71dccf" stroke-width="1.7" stroke-dasharray="4 6" fill="none"/>
-      <g fill="#8fead6"><use href="#star" x="30" y="43"/><use href="#star" x="284" y="28"/><circle cx="53" cy="21" r="2"/><circle cx="288" cy="91" r="3"/></g>
-      <g transform="translate(53 31) rotate(-6 50 45)">
-        <g clip-path="url(#window)">
-          <rect width="99" height="87" fill="#83e1cc"/>
-          <path fill="#152845" d="M16 72c8-16 0-32 10-48 12-20 42-15 47 3 6 22-2 23 10 46Z"/>
-          <path fill="#fff5e0" d="M12 91Q15 63 44 61H57Q85 63 89 91Z"/>
-          <path fill="#e58f64" d="M43 49v14q7 13 15 0V47Z"/>
-          <path fill="#ffb987" d="M34 33Q50 34 57 21q4 10 12 13v7q0 17-15 17-13 0-17-13c-10 2-10-12-3-9Z"/>
-          <g fill="#102640"><ellipse cx="48" cy="38" rx="1.5" ry="2"/><ellipse cx="62" cy="38" rx="1.5" ry="2"/></g>
-          <path d="M52 47q4 4 8-1" fill="none" stroke="#8c3d34" stroke-linecap="round" stroke-width="1.7"/>
-          <path d="M44 62 37 63l5 13 9-7 9 7 5-13-7-1-7 7Z" fill="#f3a741"/>
-        </g>
-        <rect width="99" height="87" rx="18" stroke="#d4fff6" stroke-width="2" fill="none"/>
-      </g>
-      <g transform="translate(167 28) rotate(7 50 45)">
-        <g clip-path="url(#window)">
-          <rect width="99" height="87" fill="#bcbafb"/>
-          <path fill="#266395" d="M10 90q4-26 30-29h16q27 3 31 29Z"/>
-          <path fill="#9e553d" d="M38 47v17q9 12 19 0V46Z"/>
-          <path fill="#cd7952" d="M28 27v15q0 16 15 16 13 0 17-12 9 0 8-9-1-5-7-2V23Z"/>
-          <path fill="#172944" d="M26 32q-10-3-6-12 1-5 8-5 4-10 14-6 10-6 16 2 12-3 12 8 11 6 1 18l-7-3-4 5-4-13q-4 5-13 1-6 5-12 2Z"/>
-          <g stroke="#192e47" fill="none" stroke-width="1.7"><circle cx="33" cy="38" r="6"/><circle cx="50" cy="38" r="6"/><path d="M39 37h5m12-1 7-2"/></g>
-          <circle cx="33" cy="38" r="1.6"/><circle cx="49" cy="38" r="1.6"/>
-          <path d="M37 48q4 4 9 0" fill="none" stroke="#73352b" stroke-linecap="round" stroke-width="1.7"/>
-          <path d="M36 62q9 15 23 0" fill="none" stroke="#4387b8" stroke-width="4"/>
-        </g>
-        <rect width="99" height="87" rx="18" stroke="#e4e3ff" stroke-width="2" fill="none"/>
-      </g>
-      <g transform="translate(158 35)">
-        <circle r="22" fill="#fff"/>
-        <rect x="-12" y="-8" width="17" height="16" rx="4" fill="#047b70"/><path d="M7-4l7-4V8l-7-4Z" fill="#047b70"/>
-      </g>
-      <use href="#star" x="150" y="113" fill="#ffcf77"/>
-    </svg>
+    <p class="subtitle">Aprende practicando. Cuadra sesión en un minuto</p>
   </div>
 </header>
 <div class="band">
@@ -268,7 +225,7 @@ footer .text-btn {text-decoration:underline;text-underline-offset:3px}
             <input type="radio" name="practice" value="any">
             <span class="tile blue"><svg class="icon" aria-hidden="true"><use href="#i-any"/></svg></span>
             <strong>Cualquier práctica</strong>
-            <span class="description">Abierto a lo que le apetezca entrenar a la otra persona (comodín compatible con cualquiera de las anteriores).</span>
+            <span class="description">Abierto a lo que le apetezca trabajar a la otra persona (comodín compatible con cualquiera de las anteriores).</span>
           </label>
         </div>
       </fieldset>
@@ -468,6 +425,27 @@ form.addEventListener('input', e => {
 code.addEventListener('blur', () => {codeTouched = true; validate();});
 day.addEventListener('change',changed);
 
+// Cada fila combina un fondo RGB suave con su color de texto.
+const palette = [
+  [214,231,245,'#214f79'], [234,220,243,'#63377a'], [192,220,248,'#254884'],
+  [212,232,198,'#365927'], [216,217,248,'#423b87'], [244,213,218,'#863342'],
+  [201,230,238,'#15566b'], [239,229,191,'#66530c'], [219,224,232,'#374963'],
+  [195,235,222,'#085d50'], [244,211,235,'#7b2e61'], [246,212,192,'#833c29'],
+  [224,233,191,'#495717'], [248,225,172,'#754313'], [230,218,206,'#65432e'],
+  [199,233,203,'#215f39'], [226,211,237,'#5e3b76']
+];
+function participantBadge(person) {
+  // Numeramos AA0…ZZ9 y repartimos los códigos entre los 17 tonos.
+  const index = ((person.charCodeAt(0)-65)*26 + person.charCodeAt(1)-65)*10 + Number(person[2]);
+  const [r,g,b,ink] = palette[index % palette.length];
+  // Hasta 8 niveles por canal distinguen los códigos de una misma familia.
+  const shade = Math.floor(index / palette.length);
+  const badge = element('span','seat',person);
+  badge.style.backgroundColor = `rgb(${r + (shade & 7)},${g + ((shade >> 3) & 7)},${b + (shade >> 6)})`;
+  badge.style.color = ink;
+  return badge;
+}
+
 function card(s, mode) {
   const n = s.people.length;
   const item = element('article','card');
@@ -490,11 +468,10 @@ function card(s, mode) {
   const meta = element('div','meta');
   meta.append(detail(formatDate(s.date),'calendar'),detail(time(s.hour) + (mode === 'board' ? '' : ' (hora peninsular)'),'clock'));
   const seats = element('div','seats');
-  const colors = ['teal','purple','blue','orange'];
   for (let i=0; i<3; i++) {
     const person = s.people[i];
     if (person) {
-      seats.append(element('span','seat ' + colors[(person.charCodeAt(0)-65)%4],person));
+      seats.append(participantBadge(person));
     } else {
       const empty = element('span','seat empty');
       empty.setAttribute('aria-hidden','true');
@@ -502,6 +479,7 @@ function card(s, mode) {
       seats.append(empty);
     }
   }
+  if (mode === 'board' && n >= 2) seats.append(copyButton(s));
   item.append(row,element('h3','',titles.get(s.practice)),meta,seats);
   if (mode === 'choice') item.append(button('Unirme a esta sesión','action',() => join(s.id)));
   return item;
@@ -597,31 +575,44 @@ function join(id) {
   validate();
   show('¡Match confirmado!', 'Te has unido a la sesión. Puedes copiar este aviso de ejemplo para acordar la sala.');
   choices.append(card(target,'confirmed'));
-  const message = 'Hola ' + target.people.join(', ') + ', me he unido en Match Prácticas para entrenar ' +
-    titles.get(target.practice) + ' el ' + formatDate(target.date,true) + ' a las ' + time(target.hour) + ' (hora peninsular). ¿Confirmamos sala?';
-  const label = 'Copiar aviso para WhatsApp';
-  const copy = button(label,'action', async () => {
+  actions.append(copyButton(target,q.person));
+  reveal();
+}
+
+function noticeText(s, person) {
+  const date = new Date(s.date + 'T00:00:00Z').toLocaleDateString('es-ES', {
+    day:'numeric', month:'long', timeZone:'UTC'
+  });
+  const practice = s.practice === 'any' ? 'práctica por acordar' : titles.get(s.practice);
+  const details = date + ' a las ' + time(s.hour) + ' (hora peninsular) — ' + practice + '. ¿Confirmamos?';
+  if (!person) return 'Match Prácticas (' + s.people.join(', ') + '): ' + details;
+  const others = s.people.filter(p => p !== person).join(' y ');
+  return 'Hola ' + others + ', soy ' + person + '. Me apunto para el ' + details;
+}
+
+function copyButton(s, person) {
+  const label = person ? 'Copiar aviso para WhatsApp' : 'Copiar aviso';
+  const copy = button(label, person ? 'action' : 'text-btn copy', async () => {
+    const message = noticeText(s,person);
+    copy.disabled = true;
     try {
       await navigator.clipboard.writeText(message);
     } catch {
-      const area = element('textarea');
+      const area = element('textarea','manual-copy');
       area.readOnly = true;
       area.value = message;
       area.rows = 5;
       area.setAttribute('aria-label','Aviso de ejemplo para copiar');
-      actions.append(area);
+      copy.after(area);
       area.select();
       let done = false;
       try { done = document.execCommand('copy'); } catch {}
       if (!done) {
-        copy.hidden = true;
-        actions.prepend(element('p','hint','Copia manualmente el texto seleccionado.'));
+        copy.replaceWith(element('p','hint','Copia manualmente el texto seleccionado.'));
         return;
       }
       area.remove();
-      copy.focus();
     }
-    copy.disabled = true;
     copy.textContent = 'Copiado';
     setTimeout(() => {
       copy.replaceChildren(icon('copy'),label);
@@ -629,8 +620,7 @@ function join(id) {
     },2000);
   },'copy');
   copy.setAttribute('aria-live','polite');
-  actions.append(copy);
-  reveal();
+  return copy;
 }
 function initialize() {
   form.reset();
